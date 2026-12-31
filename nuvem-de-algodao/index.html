@@ -135,6 +135,14 @@
       opacity: 1;
       transform: translateY(0);
     }
+    .gallery-filter[aria-pressed="true"] {
+      background-color: #059669;
+      border-color: #059669;
+      color: #FFFFFF;
+    }
+    #gallery-track > .gallery-slide[hidden] {
+      display: none;
+    }
   </style>
 </head>
 <body class="bg-creamBg text-slate-800 font-sans antialiased selection:bg-emeraldBrand selection:text-white overflow-x-hidden">
@@ -469,13 +477,32 @@
             <h2 class="font-serif text-3xl sm:text-4xl font-bold text-slate-900 mt-1">
               Um pouco do nosso trabalho
             </h2>
-            <p class="text-slate-600 mt-2">Momentos especiais e detalhes preparados para cada evento.</p>
+            <p class="text-slate-600 mt-2">Explore fotos por tipo de evento e produto.</p>
           </div>
           <a href="https://www.instagram.com/nuvemdealgodaope/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-emeraldBrand-dark font-semibold hover:text-emeraldBrand transition-colors">
             <i data-lucide="instagram" class="w-5 h-5"></i>
             @nuvemdealgodaope
             <i data-lucide="external-link" class="w-4 h-4"></i>
           </a>
+        </div>
+
+        <div id="gallery-filters" class="flex flex-wrap gap-2 mb-6 reveal" role="group" aria-label="Filtrar galeria por categoria">
+          <button type="button" class="gallery-filter rounded-full border border-emeraldBrand/20 bg-white px-4 py-2 text-sm font-semibold text-slate-700 transition-colors hover:border-emeraldBrand"
+            data-gallery-filter="all" aria-pressed="true">
+            Todas <span data-gallery-count="all"></span>
+          </button>
+          <button type="button" class="gallery-filter rounded-full border border-emeraldBrand/20 bg-white px-4 py-2 text-sm font-semibold text-slate-700 transition-colors hover:border-emeraldBrand"
+            data-gallery-filter="festas" aria-pressed="false">
+            Festas & celebrações <span data-gallery-count="festas"></span>
+          </button>
+          <button type="button" class="gallery-filter rounded-full border border-emeraldBrand/20 bg-white px-4 py-2 text-sm font-semibold text-slate-700 transition-colors hover:border-emeraldBrand"
+            data-gallery-filter="corporativo" aria-pressed="false">
+            Ações corporativas <span data-gallery-count="corporativo"></span>
+          </button>
+          <button type="button" class="gallery-filter rounded-full border border-emeraldBrand/20 bg-white px-4 py-2 text-sm font-semibold text-slate-700 transition-colors hover:border-emeraldBrand"
+            data-gallery-filter="produtos" aria-pressed="false">
+            Algodão doce & lembrancinhas <span data-gallery-count="produtos"></span>
+          </button>
         </div>
 
         <div class="reveal">
@@ -679,14 +706,34 @@
     const WHATSAPP_NUMBER = '558198031530'; // Número com DDI (55) + DDD (81) + número sem espaços ou traços
     const GOOGLE_MAPS_URL = 'https://www.google.com/maps/search/?api=1&query=Rua%20Maria%20Dourado%2C%20184%2C%20S%C3%ADtio%20Novo%2C%20Olinda%20-%2053110320'; // Link exato do endereço no Google Maps
 
+    // Categorias identificadas nas fotos; imagens podem pertencer a mais de um grupo.
+    const galleryGroups = {
+      festas: {
+        label: 'Festas & celebrações',
+        images: [1, 2, 3, 4, 5, 6, 7, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 22, 23, 25, 27, 28, 30, 31, 37, 43, 44, 45, 47, 48, 54, 56, 57, 58]
+      },
+      corporativo: {
+        label: 'Ações corporativas',
+        images: [8, 9, 21, 26, 27, 29, 38, 39, 40, 46, 49, 51, 52, 53]
+      },
+      produtos: {
+        label: 'Algodão doce & lembrancinhas',
+        images: [24, 30, 32, 33, 34, 35, 36, 41, 42, 43, 44, 50, 53, 55, 59, 60]
+      }
+    };
+
     // Monta a galeria com as imagens numeradas da pasta assets/img
     const galleryTrack = document.getElementById('gallery-track');
     if (galleryTrack) {
       const galleryImages = document.createDocumentFragment();
       for (let index = 1; index <= 60; index += 1) {
         const imageNumber = String(index).padStart(3, '0');
+        const categories = Object.entries(galleryGroups)
+          .filter(([, group]) => group.images.includes(index))
+          .map(([category]) => category);
         const slide = document.createElement('figure');
-        slide.className = 'flex-[0_0_88%] sm:flex-[0_0_48%] lg:flex-[0_0_32%] snap-start overflow-hidden rounded-3xl bg-white shadow-soft';
+        slide.className = 'gallery-slide flex-[0_0_88%] sm:flex-[0_0_48%] lg:flex-[0_0_32%] snap-start overflow-hidden rounded-3xl bg-white shadow-soft';
+        slide.dataset.categories = categories.join(' ');
 
         const image = document.createElement('img');
         image.src = `assets/img/imagem${imageNumber}.jpeg`;
@@ -695,13 +742,40 @@
         image.decoding = 'async';
         image.className = 'w-full aspect-[4/3] object-cover';
 
+        const caption = document.createElement('figcaption');
+        caption.className = 'px-4 py-3 text-sm font-semibold text-slate-700';
+        caption.textContent = galleryGroups[categories[0]]?.label || 'Festas & celebrações';
+
         slide.append(image);
+        slide.append(caption);
         galleryImages.append(slide);
       }
       galleryTrack.append(galleryImages);
 
+      const galleryFilters = document.querySelectorAll('[data-gallery-filter]');
+      const gallerySlides = galleryTrack.querySelectorAll('.gallery-slide');
+      galleryFilters.forEach((button) => {
+        const category = button.dataset.galleryFilter;
+        const count = category === 'all'
+          ? gallerySlides.length
+          : galleryGroups[category].images.length;
+        button.querySelector('[data-gallery-count]').textContent = `(${count})`;
+
+        button.addEventListener('click', () => {
+          gallerySlides.forEach((slide) => {
+            slide.hidden = category !== 'all' && !slide.dataset.categories.split(' ').includes(category);
+            const captionCategory = category === 'all' ? slide.dataset.categories.split(' ')[0] : category;
+            slide.querySelector('figcaption').textContent = galleryGroups[captionCategory].label;
+          });
+          galleryFilters.forEach((filter) => {
+            filter.setAttribute('aria-pressed', String(filter === button));
+          });
+          galleryTrack.scrollTo({ left: 0, behavior: 'smooth' });
+        });
+      });
+
       const scrollGallery = (direction) => {
-        const firstSlide = galleryTrack.querySelector('figure');
+        const firstSlide = galleryTrack.querySelector('.gallery-slide:not([hidden])');
         if (!firstSlide) return;
         const gap = parseFloat(getComputedStyle(galleryTrack).columnGap) || 0;
         galleryTrack.scrollBy({
