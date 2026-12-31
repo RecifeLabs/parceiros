@@ -459,7 +459,7 @@
     </section>
 
     <!-- =================================================================
-         SEÇÃO DE GALERIA / VITRINE INSTAGRAM
+         SEÇÃO DE GALERIA DE IMAGENS
          ================================================================= -->
     <section id="galeria" class="py-16 px-4 sm:px-6 lg:px-8 bg-white/60 border-t border-emeraldBrand/10">
       <div class="max-w-7xl mx-auto">
@@ -467,8 +467,9 @@
           <div>
             <span class="text-xs font-bold uppercase tracking-widest text-goldBrand">Vitrine Doce</span>
             <h2 class="font-serif text-3xl sm:text-4xl font-bold text-slate-900 mt-1">
-              Acompanhe nosso trabalho no Instagram
+              Um pouco do nosso trabalho
             </h2>
+            <p class="text-slate-600 mt-2">Momentos especiais e detalhes preparados para cada evento.</p>
           </div>
           <a href="https://www.instagram.com/nuvemdealgodaope/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-emeraldBrand-dark font-semibold hover:text-emeraldBrand transition-colors">
             <i data-lucide="instagram" class="w-5 h-5"></i>
@@ -477,33 +478,19 @@
           </a>
         </div>
 
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-6 reveal">
-          <div class="rounded-3xl p-6 bg-gradient-to-br from-emeraldBrand-light to-white border border-emeraldBrand/15 flex flex-col justify-between min-h-[200px]">
-            <div class="w-10 h-10 rounded-full bg-white flex items-center justify-center text-emeraldBrand shadow-sm">
-              <i data-lucide="heart" class="w-5 h-5"></i>
-            </div>
-            <div>
-              <h3 class="font-serif text-xl font-bold text-slate-900">Casamentos & Mini Weddings</h3>
-              <p class="text-sm text-slate-600 mt-1">Estações românticas em tons suaves para encantar os noivos e convidados.</p>
-            </div>
+        <div class="reveal">
+          <div class="flex justify-end gap-2 mb-4">
+            <button id="gallery-prev" type="button" aria-label="Ver imagens anteriores" aria-controls="gallery-track"
+              class="w-11 h-11 rounded-full border border-emeraldBrand/20 bg-white text-emeraldBrand-dark hover:bg-emeraldBrand-light transition-colors focus:outline-none focus:ring-2 focus:ring-emeraldBrand">
+              <i data-lucide="arrow-left" class="w-5 h-5 mx-auto"></i>
+            </button>
+            <button id="gallery-next" type="button" aria-label="Ver próximas imagens" aria-controls="gallery-track"
+              class="w-11 h-11 rounded-full border border-emeraldBrand/20 bg-white text-emeraldBrand-dark hover:bg-emeraldBrand-light transition-colors focus:outline-none focus:ring-2 focus:ring-emeraldBrand">
+              <i data-lucide="arrow-right" class="w-5 h-5 mx-auto"></i>
+            </button>
           </div>
-          <div class="rounded-3xl p-6 bg-gradient-to-br from-goldBrand-light to-white border border-goldBrand/25 flex flex-col justify-between min-h-[200px]">
-            <div class="w-10 h-10 rounded-full bg-white flex items-center justify-center text-goldBrand-dark shadow-sm">
-              <i data-lucide="party-popper" class="w-5 h-5"></i>
-            </div>
-            <div>
-              <h3 class="font-serif text-xl font-bold text-slate-900">Aniversários & Festas Infantis</h3>
-              <p class="text-sm text-slate-600 mt-1">Cores vibrantes, nuvens fofas e muita alegria em cada palito.</p>
-            </div>
-          </div>
-          <div class="rounded-3xl p-6 bg-gradient-to-br from-emeraldBrand-light/80 to-goldBrand-light/50 border border-emeraldBrand/15 flex flex-col justify-between min-h-[200px]">
-            <div class="w-10 h-10 rounded-full bg-white flex items-center justify-center text-emeraldBrand shadow-sm">
-              <i data-lucide="award" class="w-5 h-5"></i>
-            </div>
-            <div>
-              <h3 class="font-serif text-xl font-bold text-slate-900">Ativações de Marca</h3>
-              <p class="text-sm text-slate-600 mt-1">Experiências corporativas que geram fotos, sorrisos e conexão real.</p>
-            </div>
+          <div id="gallery-track" role="region" aria-label="Galeria de fotos da Nuvem de Algodão" tabindex="0"
+            class="flex gap-5 overflow-x-auto snap-x snap-mandatory scroll-smooth pb-4 focus:outline-none focus:ring-2 focus:ring-emeraldBrand rounded-3xl">
           </div>
         </div>
       </div>
@@ -691,6 +678,41 @@
      */
     const WHATSAPP_NUMBER = '558198031530'; // Número com DDI (55) + DDD (81) + número sem espaços ou traços
     const GOOGLE_MAPS_URL = 'https://www.google.com/maps/search/?api=1&query=Rua%20Maria%20Dourado%2C%20184%2C%20S%C3%ADtio%20Novo%2C%20Olinda%20-%2053110320'; // Link exato do endereço no Google Maps
+
+    // Monta a galeria com as imagens numeradas da pasta assets/img
+    const galleryTrack = document.getElementById('gallery-track');
+    if (galleryTrack) {
+      const galleryImages = document.createDocumentFragment();
+      for (let index = 1; index <= 60; index += 1) {
+        const imageNumber = String(index).padStart(3, '0');
+        const slide = document.createElement('figure');
+        slide.className = 'flex-[0_0_88%] sm:flex-[0_0_48%] lg:flex-[0_0_32%] snap-start overflow-hidden rounded-3xl bg-white shadow-soft';
+
+        const image = document.createElement('img');
+        image.src = `assets/img/imagem${imageNumber}.jpeg`;
+        image.alt = `Nuvem de Algodão em evento - imagem ${imageNumber}`;
+        image.loading = 'lazy';
+        image.decoding = 'async';
+        image.className = 'w-full aspect-[4/3] object-cover';
+
+        slide.append(image);
+        galleryImages.append(slide);
+      }
+      galleryTrack.append(galleryImages);
+
+      const scrollGallery = (direction) => {
+        const firstSlide = galleryTrack.querySelector('figure');
+        if (!firstSlide) return;
+        const gap = parseFloat(getComputedStyle(galleryTrack).columnGap) || 0;
+        galleryTrack.scrollBy({
+          left: direction * (firstSlide.getBoundingClientRect().width + gap),
+          behavior: 'smooth'
+        });
+      };
+
+      document.getElementById('gallery-prev').addEventListener('click', () => scrollGallery(-1));
+      document.getElementById('gallery-next').addEventListener('click', () => scrollGallery(1));
+    }
 
     // Inicializa ícones Lucide
     if (window.lucide) {
