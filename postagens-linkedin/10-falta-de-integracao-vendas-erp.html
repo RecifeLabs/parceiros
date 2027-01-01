@@ -18,6 +18,7 @@
     pre { white-space: pre-wrap; font-family: inherit; font-size: 14px; line-height: 1.5; margin: 0; }
     .hashtags { color: #0b6e4f; font-weight: bold; margin-top: 12px; }
     .btn { display: inline-block; margin-top: 16px; background: #0b6e4f; color: #fff; padding: 10px 18px; text-decoration: none; border-radius: 6px; font-weight: bold; }
+    .linkedin-btn { background: #0a66c2; }
     footer { margin-top: 28px; font-size: 13px; color: #64748b; border-top: 1px solid #e2e8f0; padding-top: 16px; }
   </style>
 </head>
@@ -57,13 +58,14 @@ Vamos conversar sobre como automatizar seus processos hoje mesmo? Acesse https:/
       <p class="hashtags">#AutomacaoDeProcessos #IntegracaoDeSistemas #ProdutividadeTI #RecifeLabs #EficienciaOperacional #GestaoEmpresarial</p>
     </div>
 
-    <div class="box">
-      <h2>Prompt da Imagem (Tirinha 4 Painéis)</h2>
-      <pre>A 4-panel comic strip, 2x2 grid, bold clean outlines, flat vibrant colors, no text or speech bubbles. The main character in all 4 panels is always: a friendly Brazilian male tech engineer in his early 30s with light brown skin, short black hair, clean-shaven jaw, wearing a dark charcoal hoodie. Panel 1: The engineer looking stressed and overwhelmed while frantically typing the same data into a phone, a spreadsheet, and an old desktop ERP screen. Panel 2: The engineer calmly analyzing a modern automation workflow on a glowing dual-monitor setup. Panel 3: A clean, glowing visual flowchart showing data seamlessly moving from a WhatsApp icon directly into a database and ERP. Panel 4: The engineer smiling and giving a thumbs-up next to a happy, relaxed business client holding a tablet.</pre>
-    </div>
 
+    <a class="btn linkedin-btn" href="https://www.linkedin.com/sharing/share-offsite/?url=" target="_blank" rel="noopener noreferrer">Compartilhar esta página no LinkedIn</a>
     <a class="btn" href="https://labs.recife.br" target="_blank">Conhecer a Recife Labs</a>
     <footer>Recife Labs — Desenvolvimento Web, Automação & IA | labs.recife.br</footer>
   </div>
+  <script>
+    const linkedinShare = document.querySelector('.linkedin-btn');
+    linkedinShare.href += encodeURIComponent(window.location.href);
+  </script>
 </body>
 </html>

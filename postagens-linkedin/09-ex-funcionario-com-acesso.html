@@ -18,6 +18,7 @@
     pre { white-space: pre-wrap; font-family: inherit; font-size: 14px; line-height: 1.5; margin: 0; }
     .hashtags { color: #0b6e4f; font-weight: bold; margin-top: 12px; }
     .btn { display: inline-block; margin-top: 16px; background: #0b6e4f; color: #fff; padding: 10px 18px; text-decoration: none; border-radius: 6px; font-weight: bold; }
+    .linkedin-btn { background: #0a66c2; }
     footer { margin-top: 28px; font-size: 13px; color: #64748b; border-top: 1px solid #e2e8f0; padding-top: 16px; }
   </style>
 </head>
@@ -55,13 +56,14 @@ Quer blindar a sua infraestrutura contra perdas de dados? Acesse labs.recife.br 
       <p class="hashtags">#RecifeLabs #SegurancaDaInformacao #GovernancaDeTI #GestaoDeAcessos #TIparaEmpresas #InfraestruturaTI</p>
     </div>
 
-    <div class="box">
-      <h2>Prompt da Imagem (Tirinha 4 Painéis)</h2>
-      <pre>4-panel comic strip, 2x2 grid, bold clean outlines, flat vibrant colors, no text or speech bubbles. The main character in all 4 panels is always a friendly Brazilian male tech engineer in his early 30s with light brown skin, short black hair, clean-shaven jaw, wearing a dark charcoal hoodie. Panel 1: The engineer looks stressed looking at a computer screen showing warning icons for lost emails and social media access. Panel 2: The engineer seriously analyzes a security dashboard and user management console on a dual monitor setup. Panel 3: A clean visual flowchart showing automated identity access management, connecting a central lock icon to secure cloud drives and locked email systems. Panel 4: The engineer smiling happily and giving a thumbs up next to a relieved business client in a modern office.</pre>
-    </div>
 
+    <a class="btn linkedin-btn" href="https://www.linkedin.com/sharing/share-offsite/?url=" target="_blank" rel="noopener noreferrer">Compartilhar esta página no LinkedIn</a>
     <a class="btn" href="https://labs.recife.br" target="_blank">Conhecer a Recife Labs</a>
     <footer>Recife Labs — Desenvolvimento Web, Automação & IA | labs.recife.br</footer>
   </div>
+  <script>
+    const linkedinShare = document.querySelector('.linkedin-btn');
+    linkedinShare.href += encodeURIComponent(window.location.href);
+  </script>
 </body>
 </html>
