@@ -1,41 +1,74 @@
-# Diretório de Parceiros — Recife Labs
+# Recife Labs — parceiros e conteúdo
 
-![Status](https://img.shields.io/badge/status-ativo-10b981?style=for-the-badge)
-![Licença](https://img.shields.io/badge/licença-MIT-blue?style=for-the-badge)
-![Local](https://img.shields.io/badge/feito%20em-Recife%2FPE-f59e0b?style=for-the-badge)
-![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen?style=for-the-badge)
+Este repositório reúne páginas estáticas de projetos parceiros e conteúdo editorial da [Recife Labs](https://labs.recife.br). As páginas são feitas com HTML e CSS, sem etapa de build.
 
-Vitrine oficial e galeria de portfólio dos projetos desenvolvidos pela comunidade **Recife Labs** ([labs.recife.br](https://labs.recife.br)) para empreendedores e comércios locais de Recife e da Região Metropolitana (RMR).
+## Conteúdo
 
----
+### Nuvem de Algodão
 
-## Sobre a Recife Labs
+Landing page do parceiro Nuvem de Algodão, com informações sobre serviços, orçamento e contato:
 
-A **Recife Labs** é uma iniciativa de fomento ao desenvolvimento colaborativo e *open-source*, mantida e auditada pela comunidade de desenvolvedores de Recife/PE.
+- [Página do projeto](./nuvem-de-algodao/index.html)
+- [Site da Nuvem de Algodão](https://nuvemdealgodaope.com.br)
+- [Instagram](https://www.instagram.com/nuvemdealgodaope/)
 
-Nossas principais frentes de atuação:
-- **Presença Digital:** Sites, landing pages, aplicativos e sistemas corporativos com profissionalismo e segurança.
-- **IoT & Cidades Inteligentes:** Projetos de automação utilizando software livre e hardware aberto.
-- **Marketing & IA:** Ferramentas de automação, inteligência artificial para geração de conteúdo, engajamento nas redes sociais e gestão de tráfego.
+### Série de newsletters e posts para LinkedIn
 
----
+O [catálogo de episódios](./postagens-linkedin/index.html) apresenta dez histórias sobre desafios de tecnologia em empresas. Cada card abre uma página com a ilustração, o conteúdo da newsletter e o texto preparado para publicação no LinkedIn.
 
-## Galeria de Parceiros
+| Episódio | Tema | Página |
+| --- | --- | --- |
+| 01 | Limite de armazenamento e e-mails devolvidos | [Abrir](./postagens-linkedin/01-email-travado-15gb.html) |
+| 02 | Backup e proteção de dados | [Abrir](./postagens-linkedin/02-perda-de-arquivos-sem-backup.html) |
+| 03 | E-mail pessoal e profissionalismo | [Abrir](./postagens-linkedin/03-email-gratuito-pessoal-profissionalismo.html) |
+| 04 | Desempenho e disponibilidade do site | [Abrir](./postagens-linkedin/04-site-lento-fora-do-ar.html) |
+| 05 | Atendimento por WhatsApp e CRM | [Abrir](./postagens-linkedin/05-atendimento-manual-whatsapp.html) |
+| 06 | Planilhas descentralizadas | [Abrir](./postagens-linkedin/06-planilhas-descentralizadas-erro.html) |
+| 07 | Phishing, senhas e gestão de acessos | [Abrir](./postagens-linkedin/07-phishing-senhas-fracas.html) |
+| 08 | Renovação de domínio | [Abrir](./postagens-linkedin/08-dominio-vencido-site-email-parados.html) |
+| 09 | Acessos de ex-colaboradores | [Abrir](./postagens-linkedin/09-ex-funcionario-com-acesso.html) |
+| 10 | Integração entre WhatsApp, planilhas e ERP | [Abrir](./postagens-linkedin/10-falta-de-integracao-vendas-erp.html) |
 
-| Parceiro | Segmento | Soluções Entregues | Links | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Nuvem de Algodão** | Comércio Local / Eventos | Landing Page Responsiva, Integração de Orçamento via WhatsApp, Hospedagem & Domínio, Suporte Recife Labs | [Site](https://nuvemdealgodaope.com.br) • [Instagram](https://www.instagram.com/nuvemdealgodaope/) | 🟢 Ativo / Em implantação |
+As páginas dos episódios incluem links para voltar ao catálogo e avançar ou retornar na série. O botão de compartilhamento abre o LinkedIn usando a URL da página atual.
 
----
+## SEO e identidade visual
 
-## Estrutura do Repositório
+O catálogo e cada episódio têm título e descrição próprios, URL canônica, metadados Open Graph e Twitter Card e dados estruturados JSON-LD. O catálogo descreve os dez episódios como uma coleção; cada página individual descreve seu artigo.
+
+A logo oficial da Recife Labs é servida localmente em WebP e funciona como link para o site da Recife Labs. As imagens dos cards são carregadas sob demanda.
+
+As URLs canônicas da série usam o caminho `https://labs.recife.br/parceiros/postagens-linkedin/`. A publicação precisa servir os arquivos nesse endereço para que os links canônicos e o compartilhamento público apontem para páginas acessíveis.
+
+## Visualização local
+
+Na raiz do repositório, inicie um servidor estático:
+
+```bash
+python3 -m http.server 8000
+```
+
+Depois, abra `http://localhost:8000/postagens-linkedin/` no navegador. A navegação entre páginas funciona localmente; para compartilhar publicamente no LinkedIn, use a versão publicada no domínio.
+
+## Adicionar um episódio
+
+1. Crie a página HTML e a imagem do episódio dentro de `postagens-linkedin/`.
+2. Adicione um card correspondente em `postagens-linkedin/index.html`.
+3. Atualize os links de episódio anterior/próximo e o indicador de posição da série nas páginas.
+4. Inclua título, descrição, URL canônica, metadados sociais e dados estruturados próprios.
+5. Confirme que a nova página e seus assets estão disponíveis no endereço público da série.
+
+## Estrutura
 
 ```text
 .
+├── LICENSE
 ├── README.md
-└── parceiros/
-    └── nuvem-de-algodao/
-        ├── index.html
-        ├── assets/
-        │   └── logo.png
-        └── README.md
+├── nuvem-de-algodao/
+│   ├── index.html
+│   └── nuvemdealgodaope-logo.png
+└── postagens-linkedin/
+    ├── index.html
+    ├── recife-labs-logo.webp
+    ├── 01–10: páginas HTML dos episódios
+    └── 01–10: imagens dos episódios
+```
