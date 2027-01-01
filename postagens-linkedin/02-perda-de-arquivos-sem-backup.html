@@ -12,7 +12,9 @@
     .badge { display: inline-block; background: #0b6e4f; color: #fff; padding: 4px 10px; border-radius: 6px; font-size: 12px; font-weight: bold; margin-bottom: 12px; }
     .comic-wrap { margin: 20px 0; text-align: center; background: #f8fafc; border: 2px dashed #cbd5e1; border-radius: 10px; padding: 12px; }
     .comic-wrap img { max-width: 100%; border-radius: 8px; border: 2px solid #0f172a; box-shadow: 0 4px 12px rgba(0,0,0,0.12); display: block; margin: 0 auto; }
-    .img-hint { font-size: 12px; color: #64748b; margin-top: 8px; }
+    .copy-image-btn { border: 0; cursor: pointer; font: inherit; }
+    .copy-image-btn:disabled { cursor: wait; opacity: 0.7; }
+    .copy-image-status { display: block; min-height: 1.2em; margin-top: 8px; color: #475569; font-size: 12px; }
     .box { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 18px; margin-top: 24px; }
     .box h2 { font-size: 16px; margin-top: 0; color: #0f172a; }
     pre { white-space: pre-wrap; font-family: inherit; font-size: 14px; line-height: 1.5; margin: 0; }
@@ -30,7 +32,8 @@
 
     <div class="comic-wrap">
       <img src="02-perda-de-arquivos-sem-backup.png" alt="O Custo Oculto da Ausência de Backup: Anos de Dados Perdidos em Segundos" />
-      <p class="img-hint">Salve a tirinha deste post como <strong>02-perda-de-arquivos-sem-backup.png</strong> nesta mesma pasta.</p>
+      <button class="btn copy-image-btn" type="button" onclick="copyPostImage(this)">Copiar imagem</button>
+      <span class="copy-image-status" role="status" aria-live="polite"></span>
     </div>
 
     <div class="newsletter-content">
@@ -65,6 +68,37 @@ Quer blindar a infraestrutura da sua empresa hoje mesmo? Entre em contato com no
   <script>
     const linkedinShare = document.querySelector('.linkedin-btn');
     linkedinShare.href += encodeURIComponent(window.location.href);
+
+    async function copyPostImage(button) {
+      const image = button.closest('.comic-wrap').querySelector('img');
+      const status = button.nextElementSibling;
+
+      if (!navigator.clipboard?.write || typeof ClipboardItem === 'undefined') {
+        status.textContent = 'A cópia de imagens não está disponível neste navegador ou contexto.';
+        return;
+      }
+
+      button.disabled = true;
+      status.textContent = 'Copiando imagem...';
+
+      try {
+        const imageBlob = fetch(image.src).then(response => {
+          if (!response.ok) {
+            throw new Error(`Falha ao carregar imagem: ${response.status}`);
+          }
+          return response.blob();
+        });
+        await navigator.clipboard.write([
+          new ClipboardItem({ 'image/png': imageBlob })
+        ]);
+        status.textContent = 'Imagem copiada. Cole-a no LinkedIn.';
+      } catch (error) {
+        console.error('Não foi possível copiar a imagem para a área de transferência.', error);
+        status.textContent = 'Não foi possível copiar. Verifique a permissão da área de transferência.';
+      } finally {
+        button.disabled = false;
+      }
+    }
   </script>
 </body>
 </html>
